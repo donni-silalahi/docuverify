@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg-shell: #F5F3EF;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E7E5E0;
+  --espresso: #1C1917;
+  --muted: #78716C;
+  --terracotta: #EA580C;
+  --peach-soft: #FFF7ED;
+  --peach-strong: #FFEDD5;
+  --emerald: #16A34A;
+  --danger: #B91C1C;
+}
+
+body {
+  background-color: var(--bg-shell);
+  color: var(--espresso);
+}
