@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { SCHEMA_SQL, type AuditLog } from "@/db/schema";
@@ -10,7 +11,10 @@ const globalForDb = globalThis as unknown as {
 
 /** Resolve and ensure the local SQLite database directory and file. */
 export function getDbPath(): string {
-  const dataDir = path.join(process.cwd(), "data");
+  const dataDir =
+    process.env.VERCEL === "1"
+      ? path.join(os.tmpdir(), "docuverify-data")
+      : path.join(process.cwd(), "data");
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
